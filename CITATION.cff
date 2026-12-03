@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "protein-agent: a deterministic, code-graded benchmark for AI agents doing protein-structure parsing"
+message: "If you use this benchmark, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Hentabli
+    given-names: Hamza
+    orcid: "https://orcid.org/0000-0002-9530-2815"
+repository-code: "https://github.com/hentablihamza/protein-agent"
+url: "https://github.com/hentablihamza/protein-agent"
+abstract: >
+  A small benchmark of five protein-structure parsing and annotation tasks
+  (chain inventory, atom distance, binding-site residues, heteroatom counts,
+  header facts). Every grader is deterministic code that compares an agent's
+  answer to a gold answer within a stated tolerance; no LLM judge is used.
+  Gold answers are regenerated from reference scripts and tiny public PDB
+  entries committed in the repository.
+keywords:
+  - protein structure
+  - PDB
+  - Biopython
+  - benchmark
+  - AI agents
+  - structural biology
+date-released: "2026-12-02"
