@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Assert the pinned Biopython version
+        run: |
+          python - <<'PY'
+          import re, Bio
+          pinned = re.search(r"^biopython==(\S+)$", open("requirements.txt").read(), re.M).group(1)
+          assert Bio.__version__ == pinned, f"Biopython {Bio.__version__} != pinned {pinned}"
+          print("Biopython", Bio.__version__, "matches the pin", pinned)
+          PY
+
+      - name: Regenerate all gold answers and diff against the committed gold files
+        run: |
+          python -m solutions.regenerate_all --out "$RUNNER_TEMP/gold_regen"
+          diff -r gold "$RUNNER_TEMP/gold_regen"
+          echo "All 5 gold files match their reference solutions."
+
+      - name: Grader self-test (gold passes, corrupted answers fail)
+        run: python -m tools.check_graders
+
+      - name: Run the baseline agent through the runner
+        run: python -m runner.run --agent "python -m runner.baseline" --name baseline --out "$RUNNER_TEMP/baseline.json"
+
+      - name: Assert the baseline scorecard is 100%
+        run: |
+          python - <<'PY'
+          import json, os
+          card = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "baseline.json")))
+          s = card["summary"]
+          assert s["tasks"] == 5, s
+          assert s["passed"] == 5 and s["mean_score"] >= 0.99, s
+          print("baseline:", s["passed"], "/", s["tasks"], "mean", s["mean_score"])
+          PY
+
+      - name: Negative control - the null agent must score 0
+        run: |
+          python -m runner.run --agent "python -m runner.null_agent" --name null --out "$RUNNER_TEMP/null.json"
+          python - <<'PY'
+          import json, os
+          s = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "null.json")))["summary"]
+          assert s["passed"] == 0 and s["mean_score"] == 0, s
+          PY
