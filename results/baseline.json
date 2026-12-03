@@ -1,0 +1,167 @@
+{
+  "agent": "baseline",
+  "run_utc": "2026-12-03T00:48:42Z",
+  "environment": {
+    "python": "3.11.18",
+    "biopython": "1.88"
+  },
+  "summary": {
+    "tasks": 5,
+    "passed": 5,
+    "mean_score": 1.0,
+    "by_family": {
+      "inventory": {
+        "tasks": 1,
+        "passed": 1,
+        "score": 1.0
+      },
+      "geometry": {
+        "tasks": 1,
+        "passed": 1,
+        "score": 1.0
+      },
+      "binding_site": {
+        "tasks": 1,
+        "passed": 1,
+        "score": 1.0
+      },
+      "heteroatoms": {
+        "tasks": 1,
+        "passed": 1,
+        "score": 1.0
+      },
+      "annotation": {
+        "tasks": 1,
+        "passed": 1,
+        "score": 1.0
+      }
+    },
+    "by_tier": {
+      "easy": {
+        "tasks": 5,
+        "passed": 5,
+        "score": 1.0
+      }
+    },
+    "by_category": {
+      "chain-inventory": {
+        "tasks": 1,
+        "passed": 1,
+        "score": 1.0
+      },
+      "geometry": {
+        "tasks": 1,
+        "passed": 1,
+        "score": 1.0
+      },
+      "binding-site": {
+        "tasks": 1,
+        "passed": 1,
+        "score": 1.0
+      },
+      "heteroatoms": {
+        "tasks": 1,
+        "passed": 1,
+        "score": 1.0
+      },
+      "header": {
+        "tasks": 1,
+        "passed": 1,
+        "score": 1.0
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "p01_chain_inventory",
+      "family": "inventory",
+      "theme": "structure inventory",
+      "tier": "easy",
+      "category": "chain-inventory",
+      "seconds": 0.13,
+      "score": 1.0,
+      "passed": true,
+      "fields": {
+        "n_chains": {
+          "score": 1.0,
+          "passed": true
+        },
+        "chain_ids": {
+          "score": 1.0,
+          "passed": true,
+          "jaccard": 1.0
+        }
+      }
+    },
+    {
+      "id": "p02_atom_distance",
+      "family": "geometry",
+      "theme": "geometry",
+      "tier": "easy",
+      "category": "geometry",
+      "seconds": 0.14,
+      "score": 1.0,
+      "passed": true,
+      "fields": {
+        "distance": {
+          "score": 1.0,
+          "passed": true
+        }
+      }
+    },
+    {
+      "id": "p03_binding_site",
+      "family": "binding_site",
+      "theme": "binding site",
+      "tier": "easy",
+      "category": "binding-site",
+      "seconds": 0.25,
+      "score": 1.0,
+      "passed": true,
+      "fields": {
+        "residue_ids": {
+          "score": 1.0,
+          "passed": true,
+          "jaccard": 1.0
+        }
+      }
+    },
+    {
+      "id": "p04_heteroatom_count",
+      "family": "heteroatoms",
+      "theme": "heteroatom inventory",
+      "tier": "easy",
+      "category": "heteroatoms",
+      "seconds": 0.14,
+      "score": 1.0,
+      "passed": true,
+      "fields": {
+        "counts": {
+          "score": 1.0,
+          "passed": true,
+          "correct": "3/3"
+        }
+      }
+    },
+    {
+      "id": "p05_header_facts",
+      "family": "annotation",
+      "theme": "annotation and quality",
+      "tier": "easy",
+      "category": "header",
+      "seconds": 0.15,
+      "score": 1.0,
+      "passed": true,
+      "fields": {
+        "resolution": {
+          "score": 1.0,
+          "passed": true
+        },
+        "method": {
+          "score": 1.0,
+          "passed": true
+        }
+      }
+    }
+  ]
+}
