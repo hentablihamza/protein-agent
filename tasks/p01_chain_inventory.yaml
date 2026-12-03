@@ -1,0 +1,35 @@
+id: p01_chain_inventory
+family: inventory
+theme: structure inventory
+title: List chain IDs and the chain count
+tier: easy
+category: chain-inventory
+prompt: |
+  1HSG.pdb is an X-ray structure of HIV-1 protease bound to the inhibitor
+  L-735,524 (indinavir).
+
+  Parse the file with Bio.PDB.PDBParser(QUIET=True) and use the first model only.
+
+  Write answer.json:
+    n_chains   (int)  the number of chains in the first model
+    chain_ids  (list) the chain IDs of those chains
+
+  Count every chain present in the first model (as Bio.PDB reports them),
+  including a chain that contains only hetero residues if one exists. Do not
+  invent chains from SEQRES records that are not present as ATOM/HETATM chains
+  in the model.
+inputs:
+- data/1HSG.pdb
+answer_file: answer.json
+gold: gold/p01_chain_inventory.json
+conventions:
+  parser: Bio.PDB.PDBParser(QUIET=True)
+  model: first model only
+  chains: those present in the model, not SEQRES-only
+scoring:
+- key: n_chains
+  mode: number
+  tol_abs: 0
+- key: chain_ids
+  mode: id_set
+  metric: exact
