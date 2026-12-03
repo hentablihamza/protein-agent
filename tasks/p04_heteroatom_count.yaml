@@ -1,0 +1,37 @@
+id: p04_heteroatom_count
+family: heteroatoms
+theme: heteroatom inventory
+title: Count HETATM groups by residue name
+tier: easy
+category: heteroatoms
+prompt: |
+  3PTB.pdb is an X-ray structure of beta-trypsin with benzamidine.
+
+  Parse the file with Bio.PDB.PDBParser(QUIET=True) and use the first model only.
+
+  Count HETATM groups (hetero residues), not individual atoms, grouped by the
+  residue name as written in the PDB file (stripped of surrounding spaces). A
+  "group" is one residue: one ligand copy, one water molecule, or one ion.
+  Waters, ions and ligands all count. Do not confuse the calcium ion residue
+  name CA with a carbon-alpha atom.
+
+  This file includes standard residues with insertion codes. Do not drop
+  insertion-coded residues from a general parse, but they are not part of this
+  hetero count.
+
+  Write answer.json:
+    counts  (object)  a mapping of residue name (string) to the number of
+                      groups (integer), including every hetero residue name
+                      that appears and no others
+inputs:
+- data/3PTB.pdb
+answer_file: answer.json
+gold: gold/p04_heteroatom_count.json
+conventions:
+  parser: Bio.PDB.PDBParser(QUIET=True)
+  model: first model only
+  what: hetero residues (non-blank hetero flag), counted as groups not atoms
+  key: residue name stripped of spaces
+scoring:
+- key: counts
+  mode: dict_exact
