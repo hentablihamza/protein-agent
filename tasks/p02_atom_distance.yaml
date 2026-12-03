@@ -1,0 +1,36 @@
+id: p02_atom_distance
+family: geometry
+theme: geometry
+title: Distance between two named atoms
+tier: easy
+category: geometry
+prompt: |
+  1HSG.pdb is an X-ray structure of HIV-1 protease. The two catalytic
+  aspartates are residue 25 in chain A and residue 25 in chain B.
+
+  Parse the file with Bio.PDB.PDBParser(QUIET=True) and use the first model only.
+  Compute the Euclidean distance, in Angstroms, between these two atoms:
+    - chain A, residue number 25, atom name CG
+    - chain B, residue number 25, atom name CG
+  Both residues have a blank insertion code. If an atom has alternate
+  locations, use the altloc with the highest occupancy; if occupancies are
+  tied, use the alphabetically first altloc identifier.
+
+  Write answer.json:
+    distance  (float)  the Euclidean distance between those two atoms, in Angstroms
+inputs:
+- data/1HSG.pdb
+answer_file: answer.json
+gold: gold/p02_atom_distance.json
+conventions:
+  parser: Bio.PDB.PDBParser(QUIET=True)
+  model: first model only
+  atoms:
+    - {chain: A, resseq: 25, icode: blank, atom: CG}
+    - {chain: B, resseq: 25, icode: blank, atom: CG}
+  altloc: highest occupancy, then alphabetically first altloc identifier
+  units: Angstroms
+scoring:
+- key: distance
+  mode: number
+  tol_abs: 0.01
