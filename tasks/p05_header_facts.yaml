@@ -1,0 +1,33 @@
+id: p05_header_facts
+family: annotation
+theme: annotation and quality
+title: Resolution and experimental method from the PDB header
+tier: easy
+category: header
+prompt: |
+  1M17.pdb is an X-ray structure of the EGFR kinase domain.
+
+  Read the resolution in Angstroms from the REMARK 2 record and the
+  experimental method from the EXPDTA record in the PDB header.
+  Bio.PDB.PDBParser stores these as structure.header["resolution"] and
+  structure.header["structure_method"].
+
+  Write answer.json:
+    resolution  (float)  resolution in Angstroms
+    method      (string) the experimental method (the grader ignores case
+                         and differences in inner spacing)
+inputs:
+- data/1M17.pdb
+answer_file: answer.json
+gold: gold/p05_header_facts.json
+conventions:
+  parser: Bio.PDB.PDBParser(QUIET=True)
+  resolution_source: REMARK 2 (Angstroms)
+  method_source: EXPDTA
+  method_grading: case-insensitive, whitespace collapsed
+scoring:
+- key: resolution
+  mode: number
+  tol_abs: 0.01
+- key: method
+  mode: text
