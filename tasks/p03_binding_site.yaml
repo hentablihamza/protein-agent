@@ -1,0 +1,51 @@
+id: p03_binding_site
+family: binding_site
+theme: binding site
+title: Residues within 4.0 A of any ligand atom
+tier: easy
+category: binding-site
+prompt: |
+  1M17.pdb is an X-ray structure of the EGFR kinase domain bound to erlotinib
+  (hetero residue name AQ4).
+
+  Parse the file with Bio.PDB.PDBParser(QUIET=True) and use the first model only.
+
+  Find every STANDARD polymer residue (a residue whose PDB hetero flag is
+  blank: an amino-acid residue present as ATOM records) that has ANY atom
+  within 4.0 Angstroms of ANY atom of the AQ4 ligand. This is an all-atom
+  distance, NOT a distance to the ligand centroid.
+
+  Exclude:
+    - the ligand itself
+    - waters (residue names HOH, WAT, DOD, H2O)
+    - ions and any other HETATM / hetero residues
+
+  If an atom has alternate locations, use the altloc with the highest
+  occupancy; if occupancies are tied, use the alphabetically first altloc
+  identifier. Do not include a residue based only on a non-selected altloc.
+  Include hydrogen atoms if they are present in the file (this entry has none).
+
+  Report each residue as a string "{chain}:{resnum}" with no spaces, or
+  "{chain}:{resnum}{icode}" if the insertion code is not blank (for example
+  A:184A).
+
+  Write answer.json:
+    residue_ids  (list)  the residue IDs of the binding-site residues
+inputs:
+- data/1M17.pdb
+answer_file: answer.json
+gold: gold/p03_binding_site.json
+conventions:
+  parser: Bio.PDB.PDBParser(QUIET=True)
+  model: first model only
+  ligand_resname: AQ4
+  radius_angstrom: 4.0
+  distance: all-atom (any protein atom to any ligand atom), not centroid
+  include: standard polymer residues only (blank hetero flag)
+  exclude: ligand, waters (HOH/WAT/DOD/H2O), ions, other hetero residues
+  altloc: highest occupancy, then alphabetically first altloc identifier
+  residue_id: '"{chain}:{resnum}" or "{chain}:{resnum}{icode}"'
+scoring:
+- key: residue_ids
+  mode: id_set
+  metric: exact
